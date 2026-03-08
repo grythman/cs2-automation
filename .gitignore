@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual env
+venv/
+.env
+
+# n8n local data
+*.sqlite
+*.db
+
+# Output folders
+raw/
+parsed/
+visuals/
+features/
+audio/
+output/
+
+# Secrets
+*.key
+*.pem
+.env

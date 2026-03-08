@@ -1,0 +1,936 @@
+{
+  "name": "CS2 Mirage Analysis MVP",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        128,
+        480
+      ],
+      "id": "35ebfd96-a0ce-4401-8b65-59f4be676ef1",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f7d88921-455e-4290-bd33-e625e92b700c",
+              "name": "pythonExe",
+              "value": "python",
+              "type": "string"
+            },
+            {
+              "id": "5dc00683-3199-40d3-952c-b6c9b5fcb514",
+              "name": "baseDir",
+              "value": "D:\\cs2-automation",
+              "type": "string"
+            },
+            {
+              "id": "b5d1109a-a752-4113-a3e0-dc839cf0b34d",
+              "name": "scriptsDir",
+              "value": "D:\\cs2-automation\\scripts",
+              "type": "string"
+            },
+            {
+              "id": "ec581742-4786-48b0-9923-8ac9072e1d61",
+              "name": "demoPath",
+              "value": "D:\\cs2-automation\\raw\\match1.dem",
+              "type": "string"
+            },
+            {
+              "id": "5e144f31-c27d-4b73-9e35-8eecfe65131c",
+              "name": "radarPath",
+              "value": "D:\\cs2-automation\\maps\\de_mirage.png",
+              "type": "string"
+            },
+            {
+              "id": "9836dc13-123d-4022-b3af-46c02c1c9ab9",
+              "name": "parsedCsv",
+              "value": "D:\\cs2-automation\\parsed\\match1_kills.csv",
+              "type": "string"
+            },
+            {
+              "id": "02cbd7f1-d96a-426a-821f-2a7d0304faf0",
+              "name": "extractJson",
+              "value": "D:\\cs2-automation\\parsed\\match1_extract.json",
+              "type": "string"
+            },
+            {
+              "id": "af733708-df29-4f13-b2ff-91227263c7ba",
+              "name": "debugPng",
+              "value": "D:\\cs2-automation\\visuals\\debug_attackers_y100.png",
+              "type": "string"
+            },
+            {
+              "id": "fdbb7d16-8d03-4625-a7e1-857213aa6c9c",
+              "name": "heatmapPng",
+              "value": "D:\\cs2-automation\\visuals\\heatmap_y100.png",
+              "type": "string"
+            },
+            {
+              "id": "abc7d577-7f6b-4b09-adc8-f3f55aa0fe31",
+              "name": "midOverlayPng",
+              "value": "D:\\cs2-automation\\visuals\\mirage_mid_y100.png",
+              "type": "string"
+            },
+            {
+              "id": "f5bd3c68-762e-427b-ad85-19a7a1eb9dc3",
+              "name": "zoneJson",
+              "value": "D:\\cs2-automation\\features\\mirage_zone_analysis.json",
+              "type": "string"
+            },
+            {
+              "id": "0c7dedba-14c5-444c-9708-40f1200f9158",
+              "name": "zoneTableCsv",
+              "value": "D:\\cs2-automation\\features\\mirage_zone_table.csv",
+              "type": "string"
+            },
+            {
+              "id": "401a24b9-0c5c-4158-8462-641a8995b5fc",
+              "name": "zoneSummaryCsv",
+              "value": "D:\\cs2-automation\\features\\mirage_zone_summary.csv",
+              "type": "string"
+            },
+            {
+              "id": "9ba6467f-2af2-4c32-9df9-212bc634b195",
+              "name": "aiPromptTxt",
+              "value": "D:\\cs2-automation\\\\features\\ai_prompt.txt",
+              "type": "string"
+            },
+            {
+              "id": "9e473d4c-4476-4af8-9e3e-2d8e87c820af",
+              "name": "debugCsv",
+              "value": "D:\\cs2-automation\\visuals\\debug_attackers_coords.csv",
+              "type": "string"
+            },
+            {
+              "id": "22da5845-e107-455d-ac46-4323a2f0c65d",
+              "name": "mapPosX",
+              "value": "-3230",
+              "type": "string"
+            },
+            {
+              "id": "5716753f-7e73-4e0d-9d6b-f208ac1c9979",
+              "name": "mapPosY",
+              "value": "1713",
+              "type": "string"
+            },
+            {
+              "id": "35723f16-c14f-40f7-9098-75a394122352",
+              "name": "mapScale",
+              "value": "5",
+              "type": "string"
+            },
+            {
+              "id": "9d261ab8-d846-46b7-aedd-8076b60942d3",
+              "name": "qcJson",
+              "value": "D:\\cs2-automation\\visuals\\coordinate_qc.json",
+              "type": "string"
+            },
+            {
+              "id": "59c439e7-80bc-4413-b09a-4dc8af198088",
+              "name": "qcSampleDir",
+              "value": "D:\\cs2-automation\\visuals\\qc_samples",
+              "type": "string"
+            },
+            {
+              "id": "fa6a85bc-c400-475e-8ac5-dfde2b8b41f8",
+              "name": "refinedZonesJson",
+              "value": "D:\\cs2-automation\\features\\mirage_refined_zones.json",
+              "type": "string"
+            },
+            {
+              "id": "8b396f81-1dad-42a3-b2d6-5f4e0f9155b1",
+              "name": "refinedOverlayPng",
+              "value": "D:\\cs2-automation\\visuals\\mirage_refined_zones.png",
+              "type": "string"
+            },
+            {
+              "id": "6508b68b-7e96-4052-b49c-fbd1df0c1582",
+              "name": " refinedZonesJson",
+              "value": "D:\\cs2-automation\\features\\mirage_refined_zones.json",
+              "type": "string"
+            },
+            {
+              "id": "e2aae117-cf9a-4605-ae28-90730c0a7a87",
+              "name": "refinedOverlayPng ",
+              "value": "D:\\cs2-automation\\visuals\\mirage_refined_zones.png",
+              "type": "string"
+            },
+            {
+              "id": "f0d7aefd-4d79-4880-bbe0-fb9bde3b0d3c",
+              "name": "zoneSummaryCsv",
+              "value": "D:\\cs2-automation\\features\\mirage_zone_summary.csv",
+              "type": "string"
+            },
+            {
+              "id": "0a714dae-679c-4603-b15b-29ad07ceaf72",
+              "name": "audioMp3",
+              "value": "D:\\cs2-automation\\audio\\voiceover.mp3",
+              "type": "string"
+            },
+            {
+              "id": "60285ac7-00e5-4ac8-b75e-4df73f695f79",
+              "name": "finalVideoMp4",
+              "value": "D:\\cs2-automation\\output\\final_video.mp4",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        256,
+        480
+      ],
+      "id": "27b56ebd-70c2-4c81-8ee2-19cd7709edbb",
+      "name": "config"
+    },
+    {
+      "parameters": {
+        "command": "={{$json.pythonExe}} \"{{$json.scriptsDir}}\\extract_cli.py\" \"{{$json.demoPath}}\" \"{{$json.parsedCsv}}\" --summary-json \"{{$json.extractJson}}\""
+      },
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        384,
+        480
+      ],
+      "id": "f4015abe-eb34-4e09-a6d2-72c0353f7692",
+      "name": "Extract Kills"
+    },
+    {
+      "parameters": {
+        "command": "=\"{{$node[\"config\"].json[\"pythonExe\"]}}\" \"{{$node[\"config\"].json[\"scriptsDir\"]}}\\\\debug_vis_cli.py\" \"{{$node[\"config\"].json[\"parsedCsv\"]}}\" \"{{$node[\"config\"].json[\"radarPath\"]}}\" \"{{$node[\"config\"].json[\"debugPng\"]}}\" --output-csv \"{{$node[\"config\"].json[\"debugCsv\"]}}\" --map-pos-x {{$node[\"config\"].json[\"mapPosX\"]}} --map-pos-y {{$node[\"config\"].json[\"mapPosY\"]}} --map-scale {{$node[\"config\"].json[\"mapScale\"]}} --flip-y --x-col attacker_x --y-col attacker_y"
+      },
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        512,
+        480
+      ],
+      "id": "593729f3-5923-4df3-976b-6ecebd30f21b",
+      "name": "Debug Attackers"
+    },
+    {
+      "parameters": {
+        "command": "=\"{{$node[\"config\"].json[\"pythonExe\"]}}\" \"{{$node[\"config\"].json[\"scriptsDir\"]}}\\\\vis_heatmap_cli.py\" \"{{$node[\"config\"].json[\"debugCsv\"]}}\" \"{{$node[\"config\"].json[\"radarPath\"]}}\" \"{{$node[\"config\"].json[\"heatmapPng\"]}}\" --title \"Mirage Heatmap\" --use-debug-csv --sigma 10 --bins-x 256 --bins-y 256"
+      },
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        256,
+        640
+      ],
+      "id": "13689f30-50cf-42cb-b1dd-124e9dc6d750",
+      "name": "Heatmap"
+    },
+    {
+      "parameters": {
+        "command": "=\"{{$node[\"config\"].json[\"pythonExe\"]}}\" \"{{$node[\"config\"].json[\"scriptsDir\"]}}\\\\mirage_zone_analysis_cli.py\" \"{{$node[\"config\"].json[\"debugCsv\"]}}\" \"{{$node[\"config\"].json[\"zoneJson\"]}}\" --zones-json \"{{$node[\"config\"].json[\"refinedZonesJson\"]}}\" --zone-table-csv \"{{$node[\"config\"].json[\"zoneTableCsv\"]}}\" --summary-csv \"{{$node[\"config\"].json[\"zoneSummaryCsv\"]}}\""
+      },
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        640,
+        640
+      ],
+      "id": "63bc397e-e1b4-4544-81a8-0db3090a5092",
+      "name": "Zone Analysis"
+    },
+    {
+      "parameters": {
+        "command": "=\"{{$node[\"config\"].json[\"pythonExe\"]}}\" \"{{$node[\"config\"].json[\"scriptsDir\"]}}\\\\generate_ai_prompt_cli.py\" \"{{$node[\"config\"].json[\"zoneJson\"]}}\""
+      },
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        768,
+        640
+      ],
+      "id": "b4baffe6-813f-4cba-9e9b-997095a6e7b5",
+      "name": "Generate AI Prompt"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://integrate.api.nvidia.com/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "model",
+              "value": "qwen/qwen3-next-80b-a3b-thinking"
+            },
+            {
+              "name": "messages",
+              "value": "={{[  {    role: \"system\",    content: \"You are a CS2 data analyst and YouTube strategist. Return ONLY valid raw JSON. Do not use markdown. Do not wrap in triple backticks.\"  },  {    role: \"user\",    content: $json.stdout || \"\"  }]}}"
+            },
+            {
+              "name": "temperature",
+              "value": "0.6"
+            },
+            {
+              "name": "max_tokens",
+              "value": "4096"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        896,
+        640
+      ],
+      "id": "61491e30-1cda-402b-8a65-7a80d63286d7",
+      "name": "HTTP Request",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "Xoc7Jj6KEg7rVHuJ",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c4838d42-e417-4f22-b473-06dee7b216bb",
+              "name": "aiText",
+              "value": "={{$json[\"choices\"][0][\"message\"][\"content\"]}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1024,
+        640
+      ],
+      "id": "5fb8338e-dc9f-44c0-beae-d54d7334e50f",
+      "name": "Extract AI Text"
+    },
+    {
+      "parameters": {
+        "jsCode": "const txt = $json.aiText ?? '';\n\nconst cleaned = txt\n  .replace(/^```json\\s*/i, '')\n  .replace(/^```\\s*/i, '')\n  .replace(/\\s*```$/i, '')\n  .trim();\n\nreturn [{ cleaned }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        384,
+        800
+      ],
+      "id": "b2d0b696-6a56-4667-8a08-3a841308ecf4",
+      "name": "Clean AI JSON"
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $json.cleaned;\nconst parsed = JSON.parse(raw);\nreturn [{ ...parsed }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        512,
+        800
+      ],
+      "id": "b07674dd-7645-4b98-941e-b6b3f107519d",
+      "name": "Parse AI JSON"
+    },
+    {
+      "parameters": {
+        "command": "=\"{{$node[\"config\"].json[\"pythonExe\"]}}\" \"{{$node[\"config\"].json[\"scriptsDir\"]}}\\\\coordinate_qc_cli.py\" \"{{$node[\"config\"].json[\"debugCsv\"]}}\" \"{{$node[\"config\"].json[\"radarPath\"]}}\" \"{{$node[\"config\"].json[\"qcJson\"]}}\" --sample-dir \"{{$node[\"config\"].json[\"qcSampleDir\"]}}\" --sample-count 12 --tile-size 180 --max-oob-ratio 0.10"
+      },
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        640,
+        480
+      ],
+      "id": "51a1c099-9a77-41ad-8ab9-33f86fcad2d8",
+      "name": "Coordinate QC"
+    },
+    {
+      "parameters": {
+        "command": "=\"{{$node[\"config\"].json[\"pythonExe\"]}}\" \"{{$node[\"config\"].json[\"scriptsDir\"]}}\\\\auto_refine_mirage_zones_cli.py\" \"{{$node[\"config\"].json[\"debugCsv\"]}}\" \"{{$node[\"config\"].json[\"radarPath\"]}}\" \"{{$node[\"config\"].json[\"refinedZonesJson\"]}}\" --output-overlay \"{{$node[\"config\"].json[\"refinedOverlayPng\"]}}\" --sigma 6 --threshold-quantile 0.88 --roi-expand 0.08 --min-points 20 --margin-px 10"
+      },
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        384,
+        640
+      ],
+      "id": "46da293e-b3e6-4996-9fdd-4c9bac4c8ffd",
+      "name": "Auto Refine Mirage Zones"
+    },
+    {
+      "parameters": {
+        "command": "=\"{{$node[\"config\"].json[\"pythonExe\"]}}\" \"{{$node[\"config\"].json[\"scriptsDir\"]}}\\\\mirage_zone_overlay_cli.py\" \"{{$node[\"config\"].json[\"radarPath\"]}}\" \"{{$node[\"config\"].json[\"refinedOverlayPng\"]}}\" --zones-json \"{{$node[\"config\"].json[\"refinedZonesJson\"]}}\" --title \"Mirage Refined Mid Zones\""
+      },
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        512,
+        640
+      ],
+      "id": "4bcd869d-9cee-472a-88b9-a0e8450be93e",
+      "name": "Render Refined Overlay"
+    },
+    {
+      "parameters": {
+        "command": "=\"{{$node[\"config\"].json[\"pythonExe\"]}}\" -c \"import json,sys; print(json.dumps(json.load(open(r'{{$node[\"config\"].json[\"qcJson\"]}}','r',encoding='utf-8'))))\""
+      },
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        768,
+        480
+      ],
+      "id": "bbcca1e0-4c0b-4d46-ac74-ee341fa9d5bc",
+      "name": "Read QC JSON"
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $json.stdout ?? '';\nconst qc = JSON.parse(raw);\n\nreturn [{\n  qc,\n  oob_ratio: qc.counts?.oob_ratio ?? null,\n  qc_status: qc.status ?? \"unknown\",\n  warnings: qc.warnings ?? [],\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        896,
+        480
+      ],
+      "id": "7080971e-db93-4a8e-ae12-7d5bab139de9",
+      "name": "Parse QC JSON"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "39eaf653-cab8-4c2d-a3f3-2056614ed919",
+              "leftValue": "={{$json.oob_ratio}}",
+              "rightValue": 0.1,
+              "operator": {
+                "type": "number",
+                "operation": "lte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        128,
+        640
+      ],
+      "id": "de68a628-c3f9-47bf-9ad3-a66eee2be6b1",
+      "name": "QC Pass?"
+    },
+    {
+      "parameters": {
+        "jsCode": "throw new Error(`QC failed. oob_ratio=${$json.oob_ratio}`);"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        128,
+        800
+      ],
+      "id": "ad5ab8c1-fa40-40b8-bc52-315138c1f10b",
+      "name": "QC Failed"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "315d9636-d1df-44e9-b27f-e5048be901c9",
+              "name": "status",
+              "value": "failed",
+              "type": "string"
+            },
+            {
+              "id": "da28a129-b324-4cae-9557-c01f8b5395fc",
+              "name": "reason",
+              "value": "QC failed",
+              "type": "string"
+            },
+            {
+              "id": "05a9410d-5dbf-4d4f-bed6-72f25c68db95",
+              "name": "reason",
+              "value": "={{$json.oob_ratio}}",
+              "type": "string"
+            },
+            {
+              "id": "86a41154-f10c-431e-9937-8edfa7be6a12",
+              "name": "warnings",
+              "value": "={{$json.warnings}}",
+              "type": "string"
+            },
+            {
+              "id": "312f8d57-1af4-4e7a-bf90-400845333f9f",
+              "name": "qc_status",
+              "value": "={{$json.qc_status}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        256,
+        800
+      ],
+      "id": "afe8e0ea-41d6-4697-a4bb-8699bd6c3157",
+      "name": "QC Error Log"
+    },
+    {
+      "parameters": {
+        "jsCode": "const required = [\n  \"youtube_titles\",\n  \"thumbnail_texts\",\n  \"short_script\",\n  \"long_script\",\n  \"description\",\n];\n\nfor (const key of required) {\n  if (!(key in $json)) {\n    throw new Error(`Missing key: ${key}`);\n  }\n}\n\nif (!Array.isArray($json.youtube_titles) || $json.youtube_titles.length < 3) {\n  throw new Error(\"youtube_titles must be an array with at least 3 items\");\n}\n\nif (!Array.isArray($json.thumbnail_texts) || $json.thumbnail_texts.length < 3) {\n  throw new Error(\"thumbnail_texts must be an array with at least 3 items\");\n}\n\nreturn [{\n  ...$json,\n  title1: $json.youtube_titles?.[0] || \"\",\n  title2: $json.youtube_titles?.[1] || \"\",\n  title3: $json.youtube_titles?.[2] || \"\",\n  thumb1: $json.thumbnail_texts?.[0] || \"\",\n  thumb2: $json.thumbnail_texts?.[1] || \"\",\n  thumb3: $json.thumbnail_texts?.[2] || \"\",\n  shortScript: $json.short_script || \"\",\n  longScript: $json.long_script || \"\",\n  description: $json.description || \"\",\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        640,
+        800
+      ],
+      "id": "21a9f23c-1d96-4c6c-9865-ee1c24749e60",
+      "name": "Validate + Format AI Output"
+    },
+    {
+      "parameters": {
+        "jsCode": "const titles = [\n  $json.title1 || \"\",\n  $json.title2 || \"\",\n  $json.title3 || \"\",\n].filter(t => t.trim().length > 0);\n\nif (titles.length === 0) {\n  throw new Error(\"No titles available for scoring\");\n}\n\nfunction scoreTitle(title) {\n  let score = 0;\n\n  // 1. Ideal length (YouTube SEO range)\n  if (title.length >= 40 && title.length <= 65) score += 3;\n\n  // 2. Tactical keywords bonus\n  if (/mid|мид|хяналт|control|window|connector|short|давамгай|давуу/i.test(title)) {\n    score += 2;\n  }\n\n  // 3. Numeric evidence bonus\n  if (/[0-9]/.test(title)) score += 1;\n\n  // 4. Analytical tone bonus\n  if (/анализ|шинжилгээ|data|статистик|задалсан/i.test(title)) {\n    score += 2;\n  }\n\n  return score;\n}\n\nconst ranked = titles\n  .map(t => ({\n    title: t,\n    score: scoreTitle(t),\n  }))\n  .sort((a, b) => b.score - a.score);\n\nreturn [{\n  ...$json,\n  ranked_titles: ranked,\n  best_title: ranked[0].title,\n  best_title_score: ranked[0].score,\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        768,
+        800
+      ],
+      "id": "9922b847-71a1-498a-a4d4-d33f42828641",
+      "name": "Score Titles"
+    },
+    {
+      "parameters": {
+        "jsCode": "const title = $json.best_title || $json.title1 || \"\";\nconst shortScript = $json.shortScript || \"\";\nconst description = $json.description || \"\";\n\nconst voiceScript = [\n  title,\n  \"\",\n  shortScript,\n  \"\",\n  description\n].join(\"\\n\");\n\nreturn [{\n  ...$json,\n  voiceScript,\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        896,
+        800
+      ],
+      "id": "d9558d1e-aeb0-4879-91e3-e7e109d5be39",
+      "name": "Build Voice Script"
+    },
+    {
+      "parameters": {
+        "jsCode": "function escapeXml(str) {\n  return String(str)\n    .replace(/&/g, \"&amp;\")\n    .replace(/</g, \"&lt;\")\n    .replace(/>/g, \"&gt;\")\n    .replace(/\"/g, \"&quot;\")\n    .replace(/'/g, \"&apos;\");\n}\n\nconst raw = $json.voiceScript || \"\";\nconst escaped = escapeXml(raw);\n\nconst ssml = `<speak version=\"1.0\" xml:lang=\"mn-MN\">\n  <voice name=\"mn-MN-YesuiNeural\">\n    <prosody rate=\"0%\" pitch=\"0%\">\n      ${escaped}\n    </prosody>\n  </voice>\n</speak>`;\n\nreturn [{\n  ...$json,\n  ssml\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1024,
+        800
+      ],
+      "id": "314a5937-9c11-4784-a883-73b838d33860",
+      "name": "Escape SSML"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://southeastasia.tts.speech.microsoft.com/cognitiveservices/v1",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Ocp-Apim-Subscription-Key",
+              "value": " "
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/ssml+xml"
+            },
+            {
+              "name": "application/ssml+xml",
+              "value": "audio-24khz-96kbitrate-mono-mp3"
+            },
+            {
+              "name": "User-Agent ",
+              "value": "n8n-cs2-lab"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "Raw",
+        "body": "={{$json.ssml}}",
+        "options": {
+          "redirect": {
+            "redirect": {}
+          },
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        128,
+        944
+      ],
+      "id": "c654d705-8289-40f0-8f93-b08b1e1e31bc",
+      "name": "Azure TTS"
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "D:\\cs2-automation\\audio\\voiceover.mp3",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        336,
+        944
+      ],
+      "id": "f32db76b-51c8-4d66-b6cd-2b3fffa4fa72",
+      "name": "Read/Write Files from Disk"
+    },
+    {
+      "parameters": {
+        "command": "=ffmpeg -y -loop 1 -i \"D:\\cs2-automation\\visuals\\heatmap_y100.png\" -i \"D:\\cs2-automation\\audio\\voiceover.mp3\" -c:v libx264 -tune stillimage -c:a aac -b:a 192k -pix_fmt yuv420p -shortest \"D:\\cs2-automation\\output\\final_video.mp4\""
+      },
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        544,
+        944
+      ],
+      "id": "958a5636-2781-44cd-9e19-7f38b64024ce",
+      "name": "Render Video"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "config": {
+      "main": [
+        [
+          {
+            "node": "Extract Kills",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Kills": {
+      "main": [
+        [
+          {
+            "node": "Debug Attackers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Debug Attackers": {
+      "main": [
+        [
+          {
+            "node": "Coordinate QC",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Heatmap": {
+      "main": [
+        [
+          {
+            "node": "Auto Refine Mirage Zones",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Zone Analysis": {
+      "main": [
+        [
+          {
+            "node": "Generate AI Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate AI Prompt": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Extract AI Text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract AI Text": {
+      "main": [
+        [
+          {
+            "node": "Clean AI JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean AI JSON": {
+      "main": [
+        [
+          {
+            "node": "Parse AI JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Coordinate QC": {
+      "main": [
+        [
+          {
+            "node": "Read QC JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Auto Refine Mirage Zones": {
+      "main": [
+        [
+          {
+            "node": "Render Refined Overlay",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Render Refined Overlay": {
+      "main": [
+        [
+          {
+            "node": "Zone Analysis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read QC JSON": {
+      "main": [
+        [
+          {
+            "node": "Parse QC JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse QC JSON": {
+      "main": [
+        [
+          {
+            "node": "QC Pass?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "QC Pass?": {
+      "main": [
+        [
+          {
+            "node": "Heatmap",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "QC Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "QC Failed": {
+      "main": [
+        [
+          {
+            "node": "QC Error Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse AI JSON": {
+      "main": [
+        [
+          {
+            "node": "Validate + Format AI Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate + Format AI Output": {
+      "main": [
+        [
+          {
+            "node": "Score Titles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Score Titles": {
+      "main": [
+        [
+          {
+            "node": "Build Voice Script",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Voice Script": {
+      "main": [
+        [
+          {
+            "node": "Escape SSML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Escape SSML": {
+      "main": [
+        [
+          {
+            "node": "Azure TTS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Azure TTS": {
+      "main": [
+        [
+          {
+            "node": "Read/Write Files from Disk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read/Write Files from Disk": {
+      "main": [
+        [
+          {
+            "node": "Render Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "ce900bb5-b59d-4a6f-b03f-55fe5c2b4b3e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "73533c80b5e5b69a12824a98db0a13516a1da6b71bf2d5a2c1ad65cc2b9cdc5e"
+  },
+  "id": "jPGI72FkJrDjJf7H",
+  "tags": []
+}
